@@ -79,3 +79,22 @@ def parse_settings(lines: list[str]) -> dict:
 
     return result
 
+def merge_by_key(rows: list[dict], extra: dict, key: str = "id") -> list[dict]:
+    merged = []
+    for row in rows:
+        row_copy = dict(row)
+        row_key = row.get(key)
+        try:
+            lookup = extra.get(row_key)
+        except TypeError:
+            lookup = None
+
+        if isinstance(lookup, dict):
+            combined = dict(lookup)
+            combined.update(row_copy)
+            merged.append(combined)
+        else:
+            merged.append(row_copy)
+    return merged
+
+

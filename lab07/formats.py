@@ -16,3 +16,24 @@ def csv_to_records(text: str) -> list[dict]:
         records.append(record)
     return records
 
+def _parse_scalar(value: str):
+    value = value.strip()
+    if value == "":
+        return ""
+
+    lowered = value.lower()
+    if lowered in ("true", "yes"):
+        return True
+    if lowered in ("false", "no"):
+        return False
+
+    try:
+        return int(value)
+    except ValueError:
+        pass
+    try:
+        return float(value)
+    except ValueError:
+        pass
+
+    return value

@@ -37,3 +37,45 @@ def _parse_scalar(value: str):
         pass
 
     return value
+
+def parse_settings(lines: list[str]) -> dict:
+    result = {}
+    current_list_key = None
+
+    def strip_comment(s: str) -> str:
+        idx = s.find("#")
+        if idx != -1:
+            s = s[:idx]
+        return s.rstrip()
+
+    for raw in lines:
+        line = strip_comment(raw)
+        if line.strip() == "":
+            continue
+
+        stripped = line.strip()
+
+        if stripped.startswith("- ") or stripped == "-":
+            if current_list_key is None:
+                continue
+            item = stripped[1:].strip()
+            result[current_list_key].append(_parse_scalar(item))
+            continue
+
+        if ":" not in stripped:
+            current_list_key = None
+            continue
+
+        key_part, _, value_part = stripped.partition(":")
+        key = key_part.strip()
+        value_part = value_part.strip()
+
+        if value_part == "":
+            result[key] = []
+            current_list_key = key
+        else:
+            result[key] = _parse_scalar(value_part)
+            current_list_key = None
+
+    return result
+

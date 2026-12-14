@@ -28,4 +28,5 @@ def matrix_multiply(left: list[list[float]],
     b = np.array(right)
     return (a @ b).tolist()
 
-
+def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
+    return np.array(matrix).T.tolist()

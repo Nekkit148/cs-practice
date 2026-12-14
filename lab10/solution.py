@@ -22,3 +22,10 @@ def matrix_vector_product(matrix: list[list[float]],
     v = np.array(vector)
     return (a @ v).tolist()
 
+def matrix_multiply(left: list[list[float]],
+                    right: list[list[float]]) -> list[list[float]]:
+    a = np.array(left)
+    b = np.array(right)
+    return (a @ b).tolist()
+
+

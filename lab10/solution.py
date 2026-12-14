@@ -29,4 +29,11 @@ def matrix_multiply(left: list[list[float]],
     return (a @ b).tolist()
 
 def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
-    return np.array(matrix).T.tolist()
+    return np.array(matrix).T.tolist
+
+def solve_system(matrix: list[list[float]],
+                 vector: list[float]) -> list[float]:
+    a = np.array(matrix)
+    b = np.array(vector)
+    x = np.linalg.solve(a, b)
+    return np.round(x, 6).tolist()

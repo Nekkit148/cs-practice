@@ -41,3 +41,8 @@ def solve_system(matrix: list[list[float]],
 def tensor_channel_mean(tensor: list) -> list:
     arr = np.array(tensor)
     return np.round(arr.mean(axis=-1), 6).tolist()
+
+def point_distance(first: list[float], second: list[float]) -> float:
+    a = np.array(first)
+    b = np.array(second)
+    return float(np.round(np.linalg.norm(a - b), 6))
